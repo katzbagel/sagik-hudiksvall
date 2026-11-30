@@ -15,6 +15,8 @@ Våra kurser, både grundkurser och coachgrupper, hittar du i [Studiefrämjandet
 
 Boka enklast via knappen **Boka hallen** högst upp på sidan. Har du frågor, kontakta oss på [info@sagikhudiksvall.se](mailto:info@sagikhudiksvall.se), eller ring Mirja 070-375 06 06 eller Rosemarie 070-203 50 58.
 
+Följ hallen på [Facebook](https://www.facebook.com/profile.php?id=61596699669319) för lediga tider och nyheter.
+
 | Tid | Pris |
 |---|---|
 | Dagtid kl 06–16 | 150 kr/timme |
