@@ -16,7 +16,8 @@
       "text": "Alla våra kurser genomförs i samarbete med Studiefrämjandet."
     }
   ],
-  "meddelande": "Kom ihåg att betala träningsavgiften för 2026. Läs mer under Träna hos oss.",
+  "meddelande": "Nu i vinter kan du boka hundhallen för egen träning eller kurs, från 150 kr per timme. Läs mer om hallen.",
+  "meddelandeikon": "hus",
   "startbildtext": "Sommarkväll på träningsplanen",
   "betalning": {
     "bankgiro": "5110-1129",
@@ -38,6 +39,6 @@
     }
   ],
   "slogan": "En aktivitetsgrupp under Svenska Agilityklubben",
-  "meddelandelank": "/trana-hos-oss/",
+  "meddelandelank": "/hundhall/",
   "sedan": "2016–2026"
 }

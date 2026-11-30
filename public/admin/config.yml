@@ -121,6 +121,19 @@ collections:
           - { label: Årtal i sidfoten, name: sedan, widget: string, required: false }
           - { label: Meddelande på startsidan, name: meddelande, widget: text, required: false, hint: 'Lämna tomt för att dölja.' }
           - { label: Länk för meddelandet, name: meddelandelank, widget: string, required: false, hint: 'T.ex. /trana-hos-oss/' }
+          - label: Ikon för meddelandet
+            name: meddelandeikon
+            widget: select
+            required: false
+            default: kort
+            options:
+              - { label: Hus (hallen), value: hus }
+              - { label: Betalkort (avgifter), value: kort }
+              - { label: Kalender, value: kalender }
+              - { label: Kartnål (plats), value: plats }
+              - { label: Bok (kurser), value: bok }
+              - { label: Brev (e-post), value: post }
+              - { label: Tass, value: tass }
           - { label: Stor bild på startsidan, name: startbild, widget: image, required: false }
           - { label: Bildtext till startbilden, name: startbildtext, widget: string, required: false }
           - { label: Länk till bokning av hallen (BokaMera), name: bokningslank, widget: string, required: false, hint: 'Visas som knappen "Boka hallen". Lämna tomt för att dölja.' }
