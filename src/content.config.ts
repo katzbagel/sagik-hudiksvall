@@ -53,6 +53,7 @@ const installningar = defineCollection({
     sedan: z.string().optional(),
     meddelande: z.string().optional(),
     meddelandelank: z.string().optional(),
+    meddelandeikon: z.enum(['hus', 'kort', 'kalender', 'plats', 'bok', 'post', 'tass']).optional(),
     startbild: z.string().optional(),
     startbildtext: z.string().optional(),
     bokningslank: z.string().optional(),

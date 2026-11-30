@@ -27,7 +27,7 @@ const nytt = (await nyheter()).slice(0, 4);
   <div class="inre">
     {s.meddelande && (
       <a class="notis" href={s.meddelandelank || undefined}>
-        <span class="notis-ikon"><Ikon namn="kort" storlek={20} /></span>
+        <span class="notis-ikon"><Ikon namn={s.meddelandeikon ?? 'kort'} storlek={20} /></span>
         <span>{s.meddelande}</span>
         {s.meddelandelank && <span class="notis-pil"><Ikon namn="pil" storlek={18} /></span>}
       </a>
