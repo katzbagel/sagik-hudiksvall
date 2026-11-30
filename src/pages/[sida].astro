@@ -22,7 +22,6 @@ const hallSchema = sida.id === 'hundhall' ? {
   email: s.epost,
   telephone: s.telefon[0]?.nummer.replace(/[^0-9]/g, '').replace(/^0/, '+46'),
   priceRange: '150–200 kr/timme',
-  sameAs: ['https://www.facebook.com/profile.php?id=61596699669319'],
   address: { '@type': 'PostalAddress', streetAddress: 'Baldra 10', addressLocality: 'Hudiksvall', addressRegion: 'Gävleborgs län', addressCountry: 'SE' },
   parentOrganization: { '@id': new URL('/#klubb', Astro.site).href, name: s.namn },
   ...(bokning ? { potentialAction: { '@type': 'ReserveAction', target: bokning, name: 'Boka hallen' } } : {}),
