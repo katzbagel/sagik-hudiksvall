@@ -12,7 +12,7 @@ const alla = await nyheter();
       {alla.map((n) => (
         <article class="nyhet">
           <p class="meta">{datumMedAr(n.data.datum)}</p>
-          <h3><a href={`/nyheter/${n.id}/`}>{n.data.title}</a></h3>
+          <h2><a href={`/nyheter/${n.id}/`}>{n.data.title}</a></h2>
           {n.data.sammanfattning && <p>{n.data.sammanfattning}</p>}
         </article>
       ))}
