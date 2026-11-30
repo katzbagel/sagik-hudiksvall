@@ -10,12 +10,22 @@ export async function getStaticPaths() {
 }
 const { n } = Astro.props;
 const { Content } = await render(n);
+const artikel = {
+  '@type': 'NewsArticle',
+  headline: n.data.title,
+  description: n.data.sammanfattning,
+  datePublished: n.data.datum.toISOString(),
+  inLanguage: 'sv-SE',
+  image: n.data.bild ? new URL(n.data.bild, Astro.site).href : undefined,
+  author: { '@type': 'Organization', name: 'SAgiK Hudiksvall', url: Astro.site?.href },
+  publisher: { '@type': 'Organization', name: 'SAgiK Hudiksvall', url: Astro.site?.href },
+};
 ---
-<Bas titel={n.data.title} beskrivning={n.data.sammanfattning}>
+<Bas titel={n.data.title} beskrivning={n.data.sammanfattning} bild={n.data.bild} publicerad={n.data.datum} schema={artikel}>
   <Sidtitel titel={n.data.title} meta={datumMedAr(n.data.datum)} />
   <div class="inre">
     <article class="prosa kortyta">
-      {n.data.bild && <figure class="sidbild"><img src={n.data.bild} alt="" /></figure>}
+      {n.data.bild && <figure class="sidbild"><img src={n.data.bild} alt={n.data.title} /></figure>}
       <Content />
       <p><a class="textlank" href="/nyheter/">← Alla nyheter</a></p>
     </article>
