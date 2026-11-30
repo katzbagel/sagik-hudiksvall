@@ -2,6 +2,8 @@
 {
   "name": "sagik-hudiksvall",
   "compatibility_date": "2026-11-01",
+  // Krävs för att Cloudflare ska kunna bygga förhandsversioner av andra grenar än main
+  "previews": {},
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page",
