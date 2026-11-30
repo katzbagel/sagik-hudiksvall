@@ -13,8 +13,21 @@ const { sida } = Astro.props;
 const { Content } = await render(sida);
 const s = await sajt();
 const bokning = sida.id === 'hundhall' ? s.bokningslank : undefined;
+// Hundhallen som egen plats i Google, med adress, pris och bokningslänk
+const hallSchema = sida.id === 'hundhall' ? {
+  '@type': 'SportsActivityLocation',
+  name: `Hundhallen – ${s.namn}`,
+  description: sida.data.beskrivning ?? sida.data.ingress,
+  url: new URL('/hundhall/', Astro.site).href,
+  email: s.epost,
+  telephone: s.telefon[0]?.nummer.replace(/[^0-9]/g, '').replace(/^0/, '+46'),
+  priceRange: 'Från 150 kr/timme',
+  address: { '@type': 'PostalAddress', streetAddress: 'Baldra 10', addressLocality: 'Hudiksvall', addressRegion: 'Gävleborgs län', addressCountry: 'SE' },
+  parentOrganization: { '@id': new URL('/#klubb', Astro.site).href, name: s.namn },
+  ...(bokning ? { potentialAction: { '@type': 'ReserveAction', target: bokning, name: 'Boka hallen' } } : {}),
+} : undefined;
 ---
-<Bas titel={sida.data.seotitel ?? sida.data.title} beskrivning={sida.data.beskrivning ?? sida.data.ingress}>
+<Bas titel={sida.data.seotitel ?? sida.data.title} beskrivning={sida.data.beskrivning ?? sida.data.ingress} bild={sida.data.bild} schema={hallSchema}>
   <Sidtitel titel={sida.data.title} ingress={sida.data.ingress}>
     {bokning && <p class="sidtitel-knapp"><a class="knapp" href={bokning}><Ikon namn="kalender" storlek={18} /> Boka hallen</a></p>}
   </Sidtitel>
@@ -22,7 +35,7 @@ const bokning = sida.id === 'hundhall' ? s.bokningslank : undefined;
     <article class="prosa kortyta">
       {sida.data.bild && (
         <figure class="sidbild">
-          <img src={sida.data.bild} alt={sida.data.bildtext ?? ''} />
+          <img src={sida.data.bild} alt={sida.data.bildtext ?? sida.data.title} />
           {sida.data.bildtext && <figcaption>{sida.data.bildtext}</figcaption>}
         </figure>
       )}

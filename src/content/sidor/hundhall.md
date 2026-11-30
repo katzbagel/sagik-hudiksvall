@@ -1,5 +1,5 @@
 ---
-title: Hundhall
+title: Hundhallen i Hudiksvall
 menytext: Hundhall
 ingress: Vår hundhall på Baldra 10 i Hudiksvall, 14 × 22 meter med konstgräs.
 seotitel: "Hundhall att hyra i Hudiksvall"

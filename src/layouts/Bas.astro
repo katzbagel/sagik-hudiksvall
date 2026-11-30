@@ -3,30 +3,64 @@ import '../styles/global.css';
 import Ikon from '../components/Ikon.astro';
 import { sajt, menySidor } from '../lib/data';
 
-interface Props { titel?: string; beskrivning?: string; startsida?: boolean }
-const { titel, beskrivning, startsida = false } = Astro.props;
+interface Props {
+  titel?: string;
+  beskrivning?: string;
+  startsida?: boolean;
+  /** Bild som visas när sidan delas (annars startbilden) */
+  bild?: string;
+  /** Publiceringsdatum för nyheter, ger og:type article */
+  publicerad?: Date;
+  /** Sidor som inte ska synas i Google, t.ex. 404 */
+  noindex?: boolean;
+  /** Extra strukturerad data för just den här sidan */
+  schema?: Record<string, unknown>;
+}
+const { titel, beskrivning, startsida = false, bild, publicerad, noindex = false, schema } = Astro.props;
 const s = await sajt();
 const meny = await menySidor();
 const sokvag = Astro.url.pathname;
 const fullTitel = !titel ? s.namn : startsida ? `${s.namn} – ${titel}` : `${titel} – ${s.namn}`;
 const kanonisk = new URL(Astro.url.pathname, Astro.site).href;
+const text = beskrivning ?? s.slogan;
+const delningsbild = bild ?? s.startbild;
+const delningsbildUrl = delningsbild ? new URL(delningsbild, Astro.site).href : undefined;
+const adresser = {
+  plan: { '@type': 'PostalAddress', streetAddress: 'Ullsättersvägen 8', postalCode: '824 34', addressLocality: 'Hudiksvall', addressRegion: 'Gävleborgs län', addressCountry: 'SE' },
+  hall: { '@type': 'PostalAddress', streetAddress: 'Baldra 10', addressLocality: 'Hudiksvall', addressRegion: 'Gävleborgs län', addressCountry: 'SE' },
+};
+const telefon = s.telefon[0]?.nummer.replace(/[^0-9]/g, '').replace(/^0/, '+46');
 // Strukturerad data så att Google förstår vilka vi är och var vi finns
 const organisation = startsida ? {
   '@context': 'https://schema.org',
   '@type': 'SportsOrganization',
+  '@id': new URL('/#klubb', Astro.site).href,
   name: s.namn,
-  description: beskrivning ?? s.slogan,
+  alternateName: ['SAGIK Hudiksvall', 'Svenska Agilityklubben Hudiksvall'],
+  description: text,
   sport: 'Agility',
   url: Astro.site?.href,
   email: s.epost,
+  telephone: telefon,
+  foundingDate: s.sedan?.slice(0, 4),
+  areaServed: [{ '@type': 'City', name: 'Hudiksvall' }, { '@type': 'AdministrativeArea', name: 'Hälsingland' }],
   logo: new URL('/favicon.svg', Astro.site).href,
   image: s.startbild ? new URL(s.startbild, Astro.site).href : undefined,
   parentOrganization: { '@type': 'SportsOrganization', name: 'Svenska Agilityklubben', url: 'https://agilityklubben.se' },
   location: [
-    { '@type': 'Place', name: 'Träningsplanen', address: { '@type': 'PostalAddress', streetAddress: 'Ullsättersvägen 8', postalCode: '824 34', addressLocality: 'Hudiksvall', addressRegion: 'Gävleborgs län', addressCountry: 'SE' } },
-    { '@type': 'Place', name: 'Hundhallen', address: { '@type': 'PostalAddress', streetAddress: 'Baldra 10', addressLocality: 'Hudiksvall', addressRegion: 'Gävleborgs län', addressCountry: 'SE' } },
+    { '@type': 'SportsActivityLocation', name: 'Träningsplanen', address: adresser.plan },
+    { '@type': 'SportsActivityLocation', name: 'Hundhallen', url: new URL('/hundhall/', Astro.site).href, address: adresser.hall },
   ],
   sameAs: [s.facebook, s.instagram].filter(Boolean),
+} : null;
+// Hjälper Google att visa klubbens namn i stället för domänen i sökresultaten
+const webbplats = startsida ? {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: s.namn,
+  alternateName: 'SAGIK Hudiksvall',
+  url: Astro.site?.href,
+  inLanguage: 'sv-SE',
 } : null;
 const lankar = [
   ...meny.map((m) => ({ href: `/${m.id}/`, text: m.data.menytext ?? m.data.title })),
@@ -43,23 +77,29 @@ const ar = new Date().getFullYear();
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitel}</title>
-    <meta name="description" content={beskrivning ?? s.slogan} />
+    <meta name="description" content={text} />
+    {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#b7446a" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="text/calendar" title="Kalender" href="/kalender.ics" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet" />
-    <link rel="canonical" href={kanonisk} />
+    {!noindex && <link rel="canonical" href={kanonisk} />}
+    {startsida && s.startbild && <link rel="preload" as="image" href={s.startbild} fetchpriority="high" />}
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={publicerad ? 'article' : 'website'} />
     <meta property="og:locale" content="sv_SE" />
     <meta property="og:site_name" content={s.namn} />
     <meta property="og:url" content={kanonisk} />
     <meta property="og:title" content={fullTitel} />
-    <meta property="og:description" content={beskrivning ?? s.slogan} />
-    {s.startbild && <meta property="og:image" content={new URL(s.startbild, Astro.site).href} />}
+    <meta property="og:description" content={text} />
+    {publicerad && <meta property="article:published_time" content={publicerad.toISOString()} />}
+    {delningsbildUrl && <meta property="og:image" content={delningsbildUrl} />}
+    <meta name="twitter:card" content={delningsbildUrl ? 'summary_large_image' : 'summary'} />
     {organisation && <script type="application/ld+json" set:html={JSON.stringify(organisation)} />}
+    {webbplats && <script type="application/ld+json" set:html={JSON.stringify(webbplats)} />}
+    {schema && <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...schema })} />}
   </head>
   <body>
     <a class="hoppa" href="#innehall">Hoppa till innehållet</a>
