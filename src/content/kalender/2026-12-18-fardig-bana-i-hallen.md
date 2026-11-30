@@ -1,8 +1,8 @@
 ---
 title: Färdig bana i hallen
 typ: Hallen
-datum: 2026-12-18
-slutdatum: 2026-12-20
+datum: 2027-01-29
+slutdatum: 2027-01-31
 tid: Fredag kväll till söndag kväll
 plats: Hundhallen, Baldra 10
 ---
