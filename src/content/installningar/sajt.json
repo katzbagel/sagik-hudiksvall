@@ -1,31 +1,7 @@
 {
-  "namn": "SAgiK Hudiksvall",
-  "slogan": "En aktivitetsgrupp under Svenska Agilityklubben",
-  "sedan": "2016–2026",
-  "meddelande": "Kom ihåg att betala träningsavgiften för 2026. Läs mer under Träna hos oss.",
-  "meddelandelank": "/trana-hos-oss/",
   "startbild": "/bilder/startbild-solnedgang.jpg",
-  "startbildtext": "Sommarkväll på träningsplanen",
-  "bokningslank": "https://sagik-hudiksvall.bokamera.se/",
   "epost": "info@sagikhudiksvall.se",
-  "telefon": [
-    {
-      "namn": "Mirja",
-      "nummer": "070-375 06 06"
-    },
-    {
-      "namn": "Rosemarie",
-      "nummer": "070-203 50 58"
-    }
-  ],
-  "facebook": "",
-  "instagram": "",
-  "betalning": {
-    "bankgiro": "5110-1129",
-    "swish": "123 528 80 55",
-    "clearing": "8270-1",
-    "konto": "147 725 16-3"
-  },
+  "facebook": "https://www.facebook.com/groups/892070104237820",
   "sponsorer": [
     {
       "namn": "Hälsinge Smådjursklinik",
@@ -39,5 +15,29 @@
       "logga": "",
       "text": "Alla våra kurser genomförs i samarbete med Studiefrämjandet."
     }
-  ]
+  ],
+  "meddelande": "Kom ihåg att betala träningsavgiften för 2026. Läs mer under Träna hos oss.",
+  "startbildtext": "Sommarkväll på träningsplanen",
+  "betalning": {
+    "bankgiro": "5110-1129",
+    "swish": "123 528 80 55",
+    "clearing": "8270-1",
+    "konto": "147 725 16-3"
+  },
+  "instagram": "https://www.instagram.com/sagikhudiksvall/",
+  "bokningslank": "https://sagik-hudiksvall.bokamera.se/",
+  "namn": "SAgiK Hudiksvall",
+  "telefon": [
+    {
+      "namn": "Mirja",
+      "nummer": "070-375 06 06"
+    },
+    {
+      "namn": "Rosemarie",
+      "nummer": "070-203 50 58"
+    }
+  ],
+  "slogan": "En aktivitetsgrupp under Svenska Agilityklubben",
+  "meddelandelank": "/trana-hos-oss/",
+  "sedan": "2016–2026"
 }
