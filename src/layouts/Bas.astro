@@ -44,7 +44,7 @@ const organisation = startsida ? {
   telephone: telefon,
   foundingDate: s.sedan?.slice(0, 4),
   areaServed: [{ '@type': 'City', name: 'Hudiksvall' }, { '@type': 'AdministrativeArea', name: 'Hälsingland' }],
-  logo: new URL('/favicon.svg', Astro.site).href,
+  logo: new URL('/bilder/logga.png', Astro.site).href,
   image: s.startbild ? new URL(s.startbild, Astro.site).href : undefined,
   parentOrganization: { '@type': 'SportsOrganization', name: 'Svenska Agilityklubben', url: 'https://agilityklubben.se' },
   location: [
@@ -80,7 +80,11 @@ const ar = new Date().getFullYear();
     <meta name="description" content={text} />
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#b7446a" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="alternate" type="text/calendar" title="Kalender" href="/kalender.ics" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -106,7 +110,7 @@ const ar = new Date().getFullYear();
     <header class="sidhuvud">
       <div class="inre sidhuvud-rad">
         <a class="logga" href="/">
-          <span class="logga-ikon"><Ikon namn="tass" storlek={22} /></span>
+          <img class="logga-bild" src="/bilder/logga-liten.webp" width="56" height="56" alt="" />
           <span class="logga-text">{s.namn}<small>Agility i Hudiksvall</small></span>
         </a>
         <nav class="meny" id="meny" aria-label="Huvudmeny">
