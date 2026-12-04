@@ -40,6 +40,8 @@ const kalender = defineCollection({
     plats: z.string().optional().nullable(),
     typ: z.enum(['Träning', 'Kurs', 'Tävling', 'Hallen', 'Övrigt']).default('Övrigt'),
     anmalan: z.string().optional().nullable(),
+    // Bild eller PDF på banan (valfritt)
+    bana: z.string().optional().nullable(),
   }),
 });
 

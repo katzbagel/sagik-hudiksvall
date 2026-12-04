@@ -7,6 +7,7 @@ interface Props { h: CollectionEntry<'kalender'>; visaText?: boolean }
 const { h, visaText = true } = Astro.props;
 const { Content } = await render(h);
 const d = h.data;
+const banaPdf = d.bana ? /\.pdf($|\?)/i.test(d.bana) : false;
 ---
 <li class="handelse" id={h.id} data-slut={iso(d.slutdatum ?? d.datum)}>
   <div class="datumbricka" aria-hidden="true"><span class="d">{dag(d.datum)}</span><span class="m">{manad(d.datum)}</span></div>
@@ -16,6 +17,15 @@ const d = h.data;
       {intervall(d.datum, d.slutdatum)}{d.tid && ` · ${d.tid}`}{d.plats && ` · ${d.plats}`}
     </p>
     {visaText && <div class="beskr"><Content /></div>}
+    {d.bana && visaText && !banaPdf && (
+      <a class="bana" href={d.bana} target="_blank" rel="noopener">
+        <img src={d.bana} alt={`Banskiss: ${d.title}`} loading="lazy" decoding="async" />
+        <span>Visa banan i full storlek</span>
+      </a>
+    )}
+    {d.bana && (banaPdf || !visaText) && (
+      <p><a href={d.bana} target="_blank" rel="noopener">{banaPdf ? 'Visa banan (PDF)' : 'Visa banan'}</a></p>
+    )}
     {d.anmalan && <p><a href={d.anmalan.includes('@') && !d.anmalan.startsWith('http') ? `mailto:${d.anmalan}` : d.anmalan}>Anmälan</a></p>}
   </div>
 </li>
