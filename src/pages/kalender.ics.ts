@@ -28,7 +28,7 @@ export const GET: APIRoute = async ({ site }) => {
   for (const h of handelser) {
     const d = h.data;
     const slut = new Date((d.slutdatum ?? d.datum).getTime() + 86400000); // heldag: slutdatum är exklusivt
-    const beskr = [d.tid ? `Tid: ${d.tid}` : '', h.body?.trim() ?? ''].filter(Boolean).join('\n\n');
+    const beskr = [d.tid ? `Tid: ${d.tid}` : '', h.body?.trim() ?? '', d.bana ? `Bana: ${new URL(d.bana, site).href}` : ''].filter(Boolean).join('\n\n');
     rader.push(
       'BEGIN:VEVENT',
       `UID:${h.id}@sagikhudiksvall`,
