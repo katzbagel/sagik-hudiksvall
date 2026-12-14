@@ -42,8 +42,11 @@ const kalender = defineCollection({
     anmalan: z.string().optional().nullable(),
     // Bilder eller PDF:er på banan (valfritt). Äldre händelser har en enda fil som text.
     bana: z.preprocess(
-      (v) => (v == null || v === '' ? [] : (Array.isArray(v) ? v : [v])).map((x) => (typeof x === 'object' && x ? x.fil : x)).filter((x) => typeof x === 'string' && x.trim() !== ''),
-      z.array(z.string()),
+      (v) => (v == null || v === '' ? [] : (Array.isArray(v) ? v : [v]))
+        .map((x) => (typeof x === 'string' ? { fil: x } : x))
+        .filter((x) => x && typeof x.fil === 'string' && x.fil.trim() !== '')
+        .map((x) => ({ fil: x.fil, text: typeof x.text === 'string' && x.text.trim() !== '' ? x.text.trim() : undefined })),
+      z.array(z.object({ fil: z.string(), text: z.string().optional() })),
     ).default([]),
   }),
 });
