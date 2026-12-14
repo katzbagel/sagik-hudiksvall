@@ -7,7 +7,11 @@ interface Props { h: CollectionEntry<'kalender'>; visaText?: boolean }
 const { h, visaText = true } = Astro.props;
 const { Content } = await render(h);
 const d = h.data;
-const banaPdf = d.bana ? /\.pdf($|\?)/i.test(d.bana) : false;
+const arPdf = (f: string) => /\.pdf($|\?)/i.test(f);
+const flera = d.bana.length > 1;
+const filer = d.bana.map((f, i) => ({ f, nr: flera ? ` ${i + 1}` : '', bild: visaText && !arPdf(f) }));
+const bilder = filer.filter((x) => x.bild);
+const lankar = filer.filter((x) => !x.bild);
 ---
 <li class="handelse" id={h.id} data-slut={iso(d.slutdatum ?? d.datum)}>
   <div class="datumbricka" aria-hidden="true"><span class="d">{dag(d.datum)}</span><span class="m">{manad(d.datum)}</span></div>
@@ -17,15 +21,19 @@ const banaPdf = d.bana ? /\.pdf($|\?)/i.test(d.bana) : false;
       {intervall(d.datum, d.slutdatum)}{d.tid && ` · ${d.tid}`}{d.plats && ` · ${d.plats}`}
     </p>
     {visaText && <div class="beskr"><Content /></div>}
-    {d.bana && visaText && !banaPdf && (
-      <a class="bana" href={d.bana} target="_blank" rel="noopener">
-        <img src={d.bana} alt={`Banskiss: ${d.title}`} loading="lazy" decoding="async" />
-        <span>Visa banan i full storlek</span>
-      </a>
+    {bilder.length > 0 && (
+      <div class={flera ? 'banor flera' : 'banor'}>
+        {bilder.map(({ f, nr }) => (
+          <a class="bana" href={f} target="_blank" rel="noopener">
+            <img src={f} alt={`Banskiss${nr}: ${d.title}`} loading="lazy" decoding="async" />
+            <span>{flera ? `Bild${nr} i full storlek` : 'Visa banan i full storlek'}</span>
+          </a>
+        ))}
+      </div>
     )}
-    {d.bana && (banaPdf || !visaText) && (
-      <p><a href={d.bana} target="_blank" rel="noopener">{banaPdf ? 'Visa banan (PDF)' : 'Visa banan'}</a></p>
-    )}
+    {lankar.map(({ f, nr }) => (
+      <p><a href={f} target="_blank" rel="noopener">{arPdf(f) ? `Visa banan${nr} (PDF)` : `Visa banan${nr}`}</a></p>
+    ))}
     {d.anmalan && <p><a href={d.anmalan.includes('@') && !d.anmalan.startsWith('http') ? `mailto:${d.anmalan}` : d.anmalan}>Anmälan</a></p>}
   </div>
 </li>

@@ -40,8 +40,11 @@ const kalender = defineCollection({
     plats: z.string().optional().nullable(),
     typ: z.enum(['Träning', 'Kurs', 'Tävling', 'Hallen', 'Övrigt']).default('Övrigt'),
     anmalan: z.string().optional().nullable(),
-    // Bild eller PDF på banan (valfritt)
-    bana: z.string().optional().nullable(),
+    // Bilder eller PDF:er på banan (valfritt). Äldre händelser har en enda fil som text.
+    bana: z.preprocess(
+      (v) => (v == null || v === '' ? [] : (Array.isArray(v) ? v : [v])).map((x) => (typeof x === 'object' && x ? x.fil : x)).filter((x) => typeof x === 'string' && x.trim() !== ''),
+      z.array(z.string()),
+    ).default([]),
   }),
 });
 

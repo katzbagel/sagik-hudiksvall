@@ -20,7 +20,7 @@ Till vänster ser du fyra delar: **Kalender**, **Nyheter**, **Sidor** och **Inst
    - **Tid**, t.ex. "18:00–19:30"
    - **Plats**, t.ex. "Hundhallen, Baldra 10"
    - **Anmälan**: en e-postadress eller länk (valfritt)
-   - **Bana**: en bild eller PDF på banan (valfritt), visas på händelsen i kalendern
+   - **Bana**: bilder eller PDF:er på banan (valfritt). Klicka **Lägg till fil** en gång per fil, t.ex. två bilder om banan är uppdelad. Allt visas på händelsen i kalendern
    - **Beskrivning** (valfritt)
 3. Klicka **Publicera** → **Publicera nu** uppe till höger.
 
