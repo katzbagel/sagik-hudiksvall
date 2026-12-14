@@ -9,7 +9,17 @@ const { Content } = await render(h);
 const d = h.data;
 const arPdf = (f: string) => /\.pdf($|\?)/i.test(f);
 const flera = d.bana.length > 1;
-const filer = d.bana.map((f, i) => ({ f, nr: flera ? ` ${i + 1}` : '', bild: visaText && !arPdf(f) }));
+const filer = d.bana.map(({ fil: f, text }, i) => {
+  const nr = flera ? ` ${i + 1}` : '';
+  const pdf = arPdf(f) ? ' (PDF)' : '';
+  return {
+    f,
+    nr,
+    text,
+    bild: visaText && !arPdf(f),
+    lanktext: text ? `${text}${pdf}` : `Visa ${flera ? `bana${nr}` : 'banan'}${pdf}`,
+  };
+});
 const bilder = filer.filter((x) => x.bild);
 const lankar = filer.filter((x) => !x.bild);
 ---
@@ -23,16 +33,16 @@ const lankar = filer.filter((x) => !x.bild);
     {visaText && <div class="beskr"><Content /></div>}
     {bilder.length > 0 && (
       <div class={flera ? 'banor flera' : 'banor'}>
-        {bilder.map(({ f, nr }) => (
+        {bilder.map(({ f, nr, text }) => (
           <a class="bana" href={f} target="_blank" rel="noopener">
-            <img src={f} alt={`Banskiss${nr}: ${d.title}`} loading="lazy" decoding="async" />
-            <span>{flera ? `Bild${nr} i full storlek` : 'Visa banan i full storlek'}</span>
+            <img src={f} alt={`Banskiss${text ? ` (${text})` : nr}: ${d.title}`} loading="lazy" decoding="async" />
+            <span>{text ? `${text} (full storlek)` : flera ? `Bild${nr} i full storlek` : 'Visa banan i full storlek'}</span>
           </a>
         ))}
       </div>
     )}
-    {lankar.map(({ f, nr }) => (
-      <p><a href={f} target="_blank" rel="noopener">{`Visa ${flera ? `bana${nr}` : 'banan'}${arPdf(f) ? ' (PDF)' : ''}`}</a></p>
+    {lankar.map(({ f, lanktext }) => (
+      <p><a href={f} target="_blank" rel="noopener">{lanktext}</a></p>
     ))}
     {d.anmalan && <p><a href={d.anmalan.includes('@') && !d.anmalan.startsWith('http') ? `mailto:${d.anmalan}` : d.anmalan}>Anmälan</a></p>}
   </div>
