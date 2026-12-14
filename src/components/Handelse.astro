@@ -32,7 +32,7 @@ const lankar = filer.filter((x) => !x.bild);
       </div>
     )}
     {lankar.map(({ f, nr }) => (
-      <p><a href={f} target="_blank" rel="noopener">{arPdf(f) ? `Visa banan${nr} (PDF)` : `Visa banan${nr}`}</a></p>
+      <p><a href={f} target="_blank" rel="noopener">{`Visa ${flera ? `bana${nr}` : 'banan'}${arPdf(f) ? ' (PDF)' : ''}`}</a></p>
     ))}
     {d.anmalan && <p><a href={d.anmalan.includes('@') && !d.anmalan.startsWith('http') ? `mailto:${d.anmalan}` : d.anmalan}>Anmälan</a></p>}
   </div>
